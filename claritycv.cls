@@ -154,6 +154,16 @@
 \def\scr@defaultnumberstrength{bold}
 \def\scr@defaultnumberscale{1}
 
+% 项目标签默认样式；命令接收完整文字，不自动添加编号前缀。
+\def\scr@defaultbadgecolor{ResumePrimary}
+\def\scr@defaultbadgetextcolor{white}
+\def\scr@defaultbadgefontsize{8.3pt}
+\def\scr@defaultbadgefontweight{\bfseries}
+\def\scr@defaultbadgeradius{5pt}
+\def\scr@defaultbadgepaddingx{5pt}
+\def\scr@defaultbadgepaddingy{2pt}
+\def\scr@defaultbadgeafterskip{0.6em}
+
 % ---------- 单一全局配置入口 ----------
 \pgfkeys{
   /claritycv/.is family,
@@ -247,6 +257,16 @@
   contact-icon-width/.store in=\scr@defaultcontacticonwidth,
   contact-icon-gap/.store in=\scr@defaultcontacticongap,
   contact-item-gap/.store in=\scr@defaultcontactitemgap,
+  project-badge-color/.store in=\scr@defaultbadgecolor,
+  project-badge-text-color/.store in=\scr@defaultbadgetextcolor,
+  project-badge-font-size/.store in=\scr@defaultbadgefontsize,
+  project-badge-font-weight/.is choice,
+  project-badge-font-weight/bold/.code={\def\scr@defaultbadgefontweight{\bfseries}},
+  project-badge-font-weight/regular/.code={\def\scr@defaultbadgefontweight{\mdseries}},
+  project-badge-radius/.store in=\scr@defaultbadgeradius,
+  project-badge-padding-x/.store in=\scr@defaultbadgepaddingx,
+  project-badge-padding-y/.store in=\scr@defaultbadgepaddingy,
+  project-badge-after-skip/.store in=\scr@defaultbadgeafterskip,
   number-color/.store in=\scr@defaultnumbercolor,
   number-weight/.is choice,
   number-weight/inherit/.code={%
@@ -269,6 +289,52 @@
   section-line-width/.store in=\scr@sectionlinewidth
 }
 \NewDocumentCommand{\resumesetup}{m}{\pgfkeys{/claritycv,#1}}
+
+% ---------- 项目编号标签 ----------
+\pgfkeys{
+  /claritycv/projectbadge/.is family,
+  /claritycv/projectbadge,
+  color/.store in=\scr@badgecolor,
+  text-color/.store in=\scr@badgetextcolor,
+  font-size/.store in=\scr@badgefontsize,
+  font-weight/.is choice,
+  font-weight/bold/.code={\def\scr@badgefontweight{\bfseries}},
+  font-weight/regular/.code={\def\scr@badgefontweight{\mdseries}},
+  radius/.store in=\scr@badgeradius,
+  padding-x/.store in=\scr@badgepaddingx,
+  padding-y/.store in=\scr@badgepaddingy,
+  after-skip/.store in=\scr@badgeafterskip
+}
+
+% 按外层字体测量参考字形，用其高度中心对齐标签色块。
+\newsavebox{\scr@badgereferencebox}
+\newlength{\scr@badgecenter}
+
+% 全局默认由 \resumesetup 配置；可选参数仅覆盖当前标签。
+\NewDocumentCommand{\projectbadge}{O{} m}{%
+  \begingroup
+  \let\scr@badgecolor\scr@defaultbadgecolor
+  \let\scr@badgetextcolor\scr@defaultbadgetextcolor
+  \let\scr@badgefontsize\scr@defaultbadgefontsize
+  \let\scr@badgefontweight\scr@defaultbadgefontweight
+  \let\scr@badgeradius\scr@defaultbadgeradius
+  \let\scr@badgepaddingx\scr@defaultbadgepaddingx
+  \let\scr@badgepaddingy\scr@defaultbadgepaddingy
+  \let\scr@badgeafterskip\scr@defaultbadgeafterskip
+  \pgfkeys{/claritycv/projectbadge/.cd,#1}%
+  \sbox{\scr@badgereferencebox}{项目}%
+  \setlength{\scr@badgecenter}{\dimexpr(\ht\scr@badgereferencebox-\dp\scr@badgereferencebox)/2\relax}%
+  \raisebox{\scr@badgecenter}{%
+  \tikz[baseline=(projectlabel.center)]{%
+    \node[fill=\scr@badgecolor, text=\scr@badgetextcolor,
+      rounded corners=\scr@badgeradius,
+      inner xsep=\scr@badgepaddingx, inner ysep=\scr@badgepaddingy, outer sep=0pt,
+      font=\fontsize{\scr@badgefontsize}{10pt}\selectfont\scr@badgefontweight]
+      (projectlabel) {#2};%
+  }}\nobreak\hspace{\scr@badgeafterskip}%
+  \endgroup
+}
+
 
 \hypersetup{
   colorlinks=true,

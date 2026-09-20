@@ -58,7 +58,7 @@
 \begin{itemize}
   \item \textbf{新能源功率预测平台：}基于 TFT 与 LightGBM 服务 60+ 个场站，日内预测 MAPE 由 16.4\% 降至 8.7\%，分析耗时降低 72\%。
   \item \textbf{智能排产优化引擎：}基于 OR-Tools 与约束建模实现订单、物料和设备协同排程，方案生成时间由 45 分钟缩短至 6 分钟，计划按期达成率由 88.5\% 提升至 96.2\%。
-  \item \textbf{设备异常预警系统：}基于多变量时间序列与无监督异常检测处理日均 120 万条遥测数据，故障召回率达到 93.4\%，误报率降低 38.6\%，可提前 2--6 小时发出预警。
+  \item \textbf{\hyperlink{proj-monitoring}{\textcolor{black}{设备异常预警系统}}：}基于多变量时间序列与无监督异常检测处理日均 120 万条遥测数据，故障召回率达到 93.4\%，误报率降低 38.6\%，可提前 2--6 小时发出预警。
 \end{itemize}
 
 \resumeentry[style=banner]
@@ -71,8 +71,16 @@
 
 \section{项目经历}
 
+% \projectbadge[键=值,...]{完整标签文字}：不自动添加“项目”前缀或编号。
+% color / text-color：背景色 / 文字色，默认 ResumePrimary / white。
+% font-size / font-weight：默认 8.3pt / bold（可选 regular）。
+% radius / padding-x / padding-y / after-skip：默认 5pt / 5pt / 2pt / 0.6em。
+% 全局覆盖使用 \resumesetup 的 project-badge- 前缀参数；局部覆盖只影响当前标签。
+% \hypertarget{唯一 ID}{标题} 放在条目标题内部，随标题分页；工作经历用 \hyperlink{同一 ID}{文字} 跳转。
+% 默认按外层字体的参考字形中心对齐；无需手动添加标签后间距。
+
 \resumeentry
-  {园区能耗预测与调度平台}
+  {\hypertarget{proj-energy}{\projectbadge{项目一}园区能耗预测与调度平台}}
   {时间序列 / 运筹优化}
   {2024.08}{2025.01}
 \begin{itemize}
@@ -88,7 +96,7 @@
 
 
 \resumeentry
-  {设备异常监测与预警系统}
+  {\hypertarget{proj-monitoring}{\projectbadge{项目二}设备异常监测与预警系统}}
   {异常检测 / 在线推理}
   {2024.03}{2024.07}
 \begin{itemize}

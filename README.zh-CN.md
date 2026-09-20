@@ -11,7 +11,7 @@
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a>
   <br>
   <img src="https://img.shields.io/badge/engine-XeLaTeX-008080?logo=latex" alt="XeLaTeX">
-  <img src="https://img.shields.io/badge/interface-4%20commands-E16F4F" alt="四个模板命令">
+  <img src="https://img.shields.io/badge/interface-5%20commands-E16F4F" alt="五个模板命令">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-153B55" alt="MIT License"></a>
 </p>
 
@@ -19,11 +19,11 @@
 
 ClarityCV 是一款面向中文求职场景的轻量级 LaTeX 简历文档类。它将字体、间距、颜色和版面规则集中封装在 `claritycv.cls` 中，让用户专注于简历内容，而不必反复调整复杂的排版代码。
 
-正文优先使用 `\section`、`itemize`、`enumerate`、`\href` 和 `\textbf` 等标准 LaTeX 命令，只在简历头部、联系方式和经历条目等特定场景提供少量专用接口。
+正文优先使用 `\section`、`itemize`、`enumerate`、`\href` 和 `\textbf` 等标准 LaTeX 命令，只在简历头部、联系方式、经历条目和项目标签等特定场景提供少量专用接口。
 
 ## 项目亮点
 
-- **简洁而克制的接口**：只提供全局设置、简历头部、联系方式和经历条目四个模板命令，其余内容尽量使用标准 LaTeX 写法。
+- **简洁而克制的接口**：全局设置、简历头部、联系方式、经历条目及项目标签使用五个模板命令，其余内容尽量使用标准 LaTeX 写法。
 - **开箱即用的中文排版**：基于 `ctexart` 与 XeLaTeX，默认字体、字号、行距、章节间距和页面布局已针对中文技术简历调校。
 - **内容与样式分离**：推荐排版参数集中在 `claritycv.cls` 中，用户主要维护简历内容，只有需要改变视觉效果时才填写可选参数。
 - **尊重标准 LaTeX 行为**：直接支持 `\section`、`itemize`、`enumerate`、`\href` 和 `\textbf`，不重定义标准加粗命令，也不叠加伪粗效果。
@@ -115,7 +115,7 @@ xelatex claritycv.tex
 
 ## 核心接口
 
-只需要使用四个模板专用命令：
+主要使用以下五个模板专用命令：
 
 | 命令 | 作用 |
 | --- | --- |
@@ -123,6 +123,7 @@ xelatex claritycv.tex
 | `\resumeheader[...]{姓名}{联系方式}` | 排版姓名、联系方式和可选照片 |
 | `\resumecontact[...]{图标}{内容}` | 添加一项可自动换行的联系方式 |
 | `\resumeentry[...]{标题}{副标题}{开始}{结束}` | 排版普通或色块条目，并自动生成时间范围 |
+| `\projectbadge[...]{完整标签文字}` | 添加可配置的圆角项目标签 |
 
 除此之外的内容尽量直接使用标准 LaTeX 命令。
 
@@ -153,7 +154,7 @@ xelatex claritycv.tex
 }
 ```
 
-样式采用三级覆盖：文档类提供美观默认值，`\resumesetup` 修改整份文档，命令方括号中的同名短参数只修改当前一次。全局参数使用 `entry-`、`header-`、`contact-`、`number-` 前缀，局部参数去掉对应前缀。根目录的 `claritycv.tex` 不重复声明全局参数，直接展示文档类的默认风格；三个 examples 只覆盖各自与默认风格不同的值。
+样式采用三级覆盖：文档类提供美观默认值，`\resumesetup` 修改整份文档，命令方括号中的同名短参数只修改当前一次。全局参数使用 `entry-`、`header-`、`contact-`、`number-`、`project-badge-` 前缀，局部参数去掉对应前缀。根目录的 `claritycv.tex` 不重复声明全局参数，直接展示文档类的默认风格；三个 examples 只覆盖各自与默认风格不同的值。
 
 | 参数 | 可选值或格式 | 默认值 |
 | --- | --- | --- |
@@ -212,6 +213,14 @@ xelatex claritycv.tex
 | `contact-icon-width` | LaTeX 长度 | `1.25em` |
 | `contact-icon-gap` | LaTeX 长度 | `0.28em` |
 | `contact-item-gap` | LaTeX 长度 | `0.8em` |
+| `project-badge-color` | 已定义颜色或混色表达式 | `ResumePrimary` |
+| `project-badge-text-color` | 已定义颜色或混色表达式 | `white` |
+| `project-badge-font-size` | LaTeX 长度 | `8.3pt` |
+| `project-badge-font-weight` | `bold`、`regular` | `bold` |
+| `project-badge-radius` | LaTeX 长度 | `5pt` |
+| `project-badge-padding-x` | LaTeX 长度 | `5pt` |
+| `project-badge-padding-y` | LaTeX 长度 | `2pt` |
+| `project-badge-after-skip` | LaTeX 长度 | `0.6em` |
 | `number-color` | `inherit` 或已定义颜色名 | `inherit` |
 | `number-weight` | `inherit`、`regular`、`bold` | `bold` |
 | `number-scale` | 正数缩放比例 | `1` |
@@ -344,6 +353,56 @@ xelatex claritycv.tex
 | `after-skip` | 本条标题到正文的附加距离 | 继承全局 `entry-after-skip` |
 
 默认沿用 v4 的标题关系并增强扫描层次：主标题与副标题同为主题色粗体 `9.4pt`，日期为常规灰色，正文小标题仍为黑色 `9pt` 粗体。三级字重可分别通过 `title-weight`、`subtitle-weight` 和 `date-weight` 调整。
+
+## 项目标签与内部跳转
+
+`\projectbadge` 接收完整标签文字，不自动添加“项目”前缀，也不自动计数：
+
+~~~tex
+\projectbadge{项目一}
+\projectbadge[color=ResumeAccent,text-color=white]{项目二}
+\projectbadge[font-size=9pt,font-weight=regular,radius=3pt]{开源贡献}
+~~~
+
+| 局部参数 | 对应全局参数 | 默认值 |
+| --- | --- | --- |
+| `color` | `project-badge-color` | ResumePrimary |
+| `text-color` | `project-badge-text-color` | white |
+| `font-size` | `project-badge-font-size` | 8.3pt |
+| `font-weight` | `project-badge-font-weight` | bold（可选 regular） |
+| `radius` | `project-badge-radius` | 5pt |
+| `padding-x` | `project-badge-padding-x` | 5pt |
+| `padding-y` | `project-badge-padding-y` | 2pt |
+| `after-skip` | `project-badge-after-skip` | 0.6em |
+
+颜色接受已定义的 xcolor 颜色名或混色表达式，其余尺寸使用 LaTeX 长度。局部参数 > 全局设置 > 模板默认值；局部设置不影响后续标签。例：
+
+~~~tex
+\resumesetup{
+  project-badge-color=ResumePrimary,
+  project-badge-text-color=white,
+  project-badge-radius=5pt
+}
+~~~
+
+标签色块中心按外层当前字体中参考文字“项目”的高度中心对齐，不使用标签内部文字的基线。命令不会测量后续完整标题；改变标签字号与内边距后仍按该参考中心对齐。after-skip 已提供标签后间距。
+
+PDF 内部跳转直接使用文档类已经加载的 hyperref，无需新增宏包或模板命令：
+
+~~~tex
+% 工作经历中的可点击项目名称：保持黑色，继承外层粗体。
+\textbf{\hyperlink{proj-monitoring}{\textcolor{black}{设备异常预警系统}}：}
+
+% 项目经历中的目标：锚点放在 resumeentry 的标题参数内。
+\resumeentry[date-width=0pt]
+  {\hypertarget{proj-monitoring}{\projectbadge{项目二}设备异常监测与预警系统}}
+  {异常检测 / 在线推理}
+  {}{}
+~~~
+
+每个目标 ID 在一份文档中必须唯一，并与链接 ID 完全一致；建议使用 proj-monitoring 这样的稳定英文 ID，不依赖项目编号。将锚点放在标题内部，避免单独放在条目前而因分页跳到上一页。示例仅链接项目名称，职责说明保持普通文字；不更改全局链接颜色。PDF 阅读器中的点击跳转支持可能因查看器而异。
+
+旧写法 `\projectbadge{二}` 在新接口中只显示“二”，应改为 `\projectbadge{项目二}`。使用模板自带命令时，删除文档中同名的旧 `\newcommand` 定义，避免重复定义。
 
 ## 标准 LaTeX 内容
 

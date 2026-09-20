@@ -65,4 +65,13 @@ desktop.ini
 .agents/
 .codex/
 
+# Private personal resume files (never commit)
+/resume*.tex
+/resume*.pdf
+/images/our1.png
+
 # Compiled showcase PDFs and PNG previews are intentionally versioned.
+/参考
+
+# Local command change notes
+/新增目录

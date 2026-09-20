@@ -11,7 +11,7 @@
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a>
   <br>
   <img src="https://img.shields.io/badge/engine-XeLaTeX-008080?logo=latex" alt="XeLaTeX">
-  <img src="https://img.shields.io/badge/interface-4%20commands-E16F4F" alt="Four template commands">
+  <img src="https://img.shields.io/badge/interface-5%20commands-E16F4F" alt="Five template commands">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-153B55" alt="MIT License"></a>
 </p>
 
@@ -19,11 +19,11 @@
 
 ClarityCV is a lightweight LaTeX résumé class designed for Chinese-language job applications. It centralizes typography, spacing, color, and layout rules in `claritycv.cls`, so users can focus on content instead of repeatedly adjusting complex formatting code.
 
-Résumé content favors standard LaTeX commands such as `\section`, `itemize`, `enumerate`, `\href`, and `\textbf`, with a small specialized interface only for headers, contacts, and experience entries.
+Résumé content favors standard LaTeX commands such as `\section`, `itemize`, `enumerate`, `\href`, and `\textbf`, with a small specialized interface only for headers, contacts, experience entries, and project badges.
 
 ## Highlights
 
-- **A deliberately small interface:** Only four template-specific commands cover global setup, headers, contacts, and experience entries; ordinary content stays in standard LaTeX.
+- **A deliberately small interface:** Five template-specific commands cover global setup, headers, contacts, experience entries, and project badges; ordinary content stays in standard LaTeX.
 - **Chinese typesetting out of the box:** Built on `ctexart` and XeLaTeX, with defaults for fonts, sizes, line spacing, section rhythm, and page layout tuned for Chinese technical résumés.
 - **Content separated from presentation:** Recommended visual defaults live in `claritycv.cls`; users mainly maintain résumé content and add options only when changing the design.
 - **Standard LaTeX behavior preserved:** `\section`, `itemize`, `enumerate`, `\href`, and `\textbf` work normally, without redefining bold text or applying synthetic bolding.
@@ -115,7 +115,7 @@ On Overleaf, upload the complete project, choose **XeLaTeX**, and set `claritycv
 
 ## Core interface
 
-Only four template-specific commands are required:
+The main template interface has five commands:
 
 | Command | Purpose |
 | --- | --- |
@@ -123,6 +123,7 @@ Only four template-specific commands are required:
 | `\resumeheader[...]{Name}{Contacts}` | Render the name, contact area, and optional portrait |
 | `\resumecontact[...]{Icon}{Content}` | Add one contact item with automatic wrapping |
 | `\resumeentry[...]{Title}{Subtitle}{Start}{End}` | Render a plain or banner entry with a generated date range |
+| `\projectbadge[...]{Label}` | Add a configurable rounded project badge |
 
 Everything else should use standard LaTeX wherever possible.
 
@@ -153,7 +154,7 @@ The recommended appearance already lives in `claritycv.cls`. Call `\resumesetup`
 }
 ```
 
-Styles use three override levels: the class supplies polished defaults, `\resumesetup` changes the whole document, and keys in a command's optional argument affect that invocation only. Global keys use the `entry-`, `header-`, `contact-`, or `number-` prefix; local keys omit that prefix. The root `claritycv.tex` declares no duplicate global setup and directly demonstrates the class defaults; each example overrides only values that differ from that baseline.
+Styles use three override levels: the class supplies polished defaults, `\resumesetup` changes the whole document, and keys in a command's optional argument affect that invocation only. Global keys use the `entry-`, `header-`, `contact-`, `number-`, or `project-badge-` prefix; local keys omit that prefix. The root `claritycv.tex` declares no duplicate global setup and directly demonstrates the class defaults; each example overrides only values that differ from that baseline.
 
 | Key | Accepted values | Default |
 | --- | --- | --- |
@@ -212,6 +213,14 @@ Styles use three override levels: the class supplies polished defaults, `\resume
 | `contact-icon-width` | LaTeX length | `1.25em` |
 | `contact-icon-gap` | LaTeX length | `0.28em` |
 | `contact-item-gap` | LaTeX length | `0.8em` |
+| `project-badge-color` | Defined color or color expression | `ResumePrimary` |
+| `project-badge-text-color` | Defined color or color expression | `white` |
+| `project-badge-font-size` | LaTeX length | `8.3pt` |
+| `project-badge-font-weight` | `bold`, `regular` | `bold` |
+| `project-badge-radius` | LaTeX length | `5pt` |
+| `project-badge-padding-x` | LaTeX length | `5pt` |
+| `project-badge-padding-y` | LaTeX length | `2pt` |
+| `project-badge-after-skip` | LaTeX length | `0.6em` |
 | `number-color` | `inherit` or any defined color | `inherit` |
 | `number-weight` | `inherit`, `regular`, `bold` | `bold` |
 | `number-scale` | Positive scale factor | `1` |
@@ -344,6 +353,56 @@ The final two arguments are always the start and end values. Do not type a separ
 | `after-skip` | This entry heading to body, additional | global `entry-after-skip` |
 
 The default keeps the v4 title relationship while improving scan hierarchy: the title and subtitle are both bold theme-colored `9.4pt`, the date is regular muted text, and body lead-ins remain bold black `9pt`. Adjust the three weights independently with `title-weight`, `subtitle-weight`, and `date-weight`.
+
+## Project badges and internal links
+
+`\projectbadge` accepts the complete label text. It does not add a prefix or increment a counter:
+
+~~~tex
+\projectbadge{项目一}
+\projectbadge[color=ResumeAccent,text-color=white]{项目二}
+\projectbadge[font-size=9pt,font-weight=regular,radius=3pt]{Open Source}
+~~~
+
+| Local key | Global key | Default |
+| --- | --- | --- |
+| `color` | `project-badge-color` | ResumePrimary |
+| `text-color` | `project-badge-text-color` | white |
+| `font-size` | `project-badge-font-size` | 8.3pt |
+| `font-weight` | `project-badge-font-weight` | bold (also accepts regular) |
+| `radius` | `project-badge-radius` | 5pt |
+| `padding-x` | `project-badge-padding-x` | 5pt |
+| `padding-y` | `project-badge-padding-y` | 2pt |
+| `after-skip` | `project-badge-after-skip` | 0.6em |
+
+Colors accept defined xcolor names or color expressions; dimensions accept LaTeX lengths. Local options override document-wide settings, which override class defaults. Local changes do not affect subsequent badges:
+
+~~~tex
+\resumesetup{
+  project-badge-color=ResumePrimary,
+  project-badge-text-color=white,
+  project-badge-radius=5pt
+}
+~~~
+
+The badge center aligns with the height center of the reference glyphs “项目” measured in the surrounding font, rather than the badge text baseline. The command does not measure the full following title; changing badge size or padding retains this reference alignment. after-skip already supplies the space after the badge.
+
+For PDF navigation, use hyperref, which the class already loads. No additional package or template command is required:
+
+~~~tex
+% Clickable project name in work experience: black, with inherited bold weight.
+\textbf{\hyperlink{proj-monitoring}{\textcolor{black}{Equipment Monitoring}}:}
+
+% Destination inside the project entry's title argument.
+\resumeentry[date-width=0pt]
+  {\hypertarget{proj-monitoring}{\projectbadge{Project 2}Equipment Monitoring}}
+  {Anomaly detection / Online inference}
+  {}{}
+~~~
+
+Use a unique destination ID per document and match it exactly in the link. Prefer stable IDs such as proj-monitoring over positional project numbers. Keep the target inside the title so it moves with the heading across page breaks. Only the project name is linked; responsibility text stays outside the link. This does not change global link colors. Navigation support varies between PDF viewers.
+
+The legacy call `\projectbadge{二}` now prints only “二”; use `\projectbadge{项目二}` for the full label. Remove any old document-local `\newcommand` definition of projectbadge to avoid duplicate definitions.
 
 ## Standard LaTeX content
 
